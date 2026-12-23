@@ -112,6 +112,18 @@
         right: auto;
       }
     }
+
+    /* Netlify-Badge nicht über die Mobile-Nav legen */
+    a[href*="netlify.com"][target="_blank"],
+    [class*="netlify-badge"],
+    [id*="netlify-badge"],
+    [data-netlify-badge],
+    netlify-badge {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -591,7 +603,7 @@
   </div>
 
   <!-- Mobile Bottom Navigation -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-[#EAEAEA]" aria-label="Mobile Navigation">
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-[2147483647] bg-white/95 backdrop-blur border-t border-[#EAEAEA]" aria-label="Mobile Navigation">
     <div class="grid grid-cols-6 h-16">
       <button type="button" data-tab="workout" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-zinc-500">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5v11M17.5 6.5v11M4 9.5v5M20 9.5v5M6.5 12h11"/></svg>
@@ -733,20 +745,52 @@
           id: 'day_push',
           name: 'Push',
           exercises: [
-            { id: 'ex_bench', name: 'Bankdrücken (Langhantel)', targetSets: 4, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
-            { id: 'ex_incline', name: 'Schrägbankdrücken (KH)', targetSets: 3, unilateral: false, setupNote: 'Bank 30°', nextIncrease: false, nextNote: '' },
-            { id: 'ex_ohp', name: 'Schulterdrücken', targetSets: 3, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
-            { id: 'ex_latraise', name: 'Seitheben (Kabelzug)', targetSets: 4, unilateral: true, setupNote: '2:1 Kabelzug', nextIncrease: false, nextNote: '' },
-            { id: 'ex_tri', name: 'Trizepsdrücken am Seil', targetSets: 3, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' }
+            { id: 'ex_push_1', name: 'Wide Chest Press', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_push_2', name: 'Incline Chest Press', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_push_3', name: 'Shoulder Press', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_push_4', name: 'Butterfly', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_push_5', name: 'Lateral Raises', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_push_6', name: 'Trizeps Pulldown', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_push_7', name: 'Trizeps Overhead Extension', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' }
           ]
         },
         {
           id: 'day_pull',
           name: 'Pull',
           exercises: [
-            { id: 'ex_pullup', name: 'Latzug', targetSets: 3, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
-            { id: 'ex_row', name: 'Rudern am Kabelzug', targetSets: 4, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
-            { id: 'ex_curl', name: 'Bizeps Curls (KH)', targetSets: 3, unilateral: true, setupNote: 'pro Hand', nextIncrease: false, nextNote: '' }
+            { id: 'ex_pull_1', name: 'Seated Rows', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_pull_2', name: 'Reverse Flyes', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_pull_3', name: 'Lat Pulldown', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_pull_4', name: 'Preacher Curls', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_pull_5', name: 'Shrugs', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_pull_6', name: 'Hammer Curls', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_pull_7', name: 'Forearm Curls', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' }
+          ]
+        },
+        {
+          id: 'day_legs_abs',
+          name: 'Legs & Abs',
+          exercises: [
+            { id: 'ex_legs_1', name: 'Leg Extension', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_legs_2', name: 'Back Extension', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_legs_3', name: 'Adductor Maschine', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_legs_4', name: 'Leg Curl', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_legs_5', name: 'Leg Press', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_legs_6', name: 'Abs Maschine', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' }
+          ]
+        },
+        {
+          id: 'day_upper_body',
+          name: 'Upper Body',
+          exercises: [
+            { id: 'ex_ub_1', name: 'Incline Chest Press', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_ub_2', name: 'Seated Rows', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_ub_3', name: 'Butterfly', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_ub_4', name: 'Preacher Curls', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_ub_5', name: 'Lateral Raises', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_ub_6', name: 'Lat Pulldown', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_ub_7', name: 'Shoulder Press', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' },
+            { id: 'ex_ub_8', name: 'Triceps Pushdowns', targetSets: 2, unilateral: false, setupNote: '', nextIncrease: false, nextNote: '' }
           ]
         }
       ];
@@ -760,7 +804,7 @@
           vibrate: true,
           sound: false
         },
-        plans: [],
+        plans: createDemoPlan(),
         history: [],
         personalPRs: createDefaultPersonalPRs(),
         activeSession: null,
@@ -2659,6 +2703,88 @@
       showToast('Demo-Plan geladen');
     }
 
+    function extractTextFromDocxHtml(html) {
+      try {
+        const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+        const lines = [];
+        let currentDay = null;
+
+        const isHeaderCell = (txt) =>
+          /^(übung|exercise|name|sätze|sets|wdh|reps|wiederholungen|seite|side|modus|notiz|note|setup|pause|rest|gewicht|kg)$/i.test(txt.trim());
+
+        const walk = (node) => {
+          if (!node || node.nodeType !== 1) return;
+          const tag = node.tagName.toLowerCase();
+
+          if (tag === 'table') {
+            const rows = Array.from(node.querySelectorAll('tr'));
+            rows.forEach((tr, rIdx) => {
+              const cells = Array.from(tr.querySelectorAll('th, td'))
+                .map(c => (c.textContent || '').replace(/\s+/g, ' ').trim())
+                .filter(Boolean);
+              if (!cells.length) return;
+
+              // Kopfzeile überspringen, wenn sie nur Spaltennamen enthält
+              if (rIdx === 0 && cells.every(isHeaderCell)) return;
+
+              // Einzelne Spalte mit Tag-Überschrift in Tabelle
+              const dayMatch = cells[0].match(/^(?:tag|day|plan)\s*[:\-–]\s*(.+)$/i);
+              if (dayMatch) {
+                currentDay = dayMatch[1].trim();
+                lines.push(`Tag: ${currentDay}`);
+                return;
+              }
+
+              // Wenn Tabelle unter einer Überschrift steht, Tag sicherstellen
+              const exName = cells[0];
+              const restCells = cells.slice(1);
+              let setsPart = '';
+              let modePart = '';
+              let noteParts = [];
+
+              for (const c of restCells) {
+                if (!setsPart && /(\d+\s*[x×]\s*\d*|\b[1-5]\s*(?:sätze|sets)\b)/i.test(c)) {
+                  const m = c.match(/(\d+)\s*[x×]/i);
+                  setsPart = m ? `${m[1]}x` : c;
+                } else if (!modePart && /\b(einhändig|einarmig|beidseitig|unilateral|bilateral|single)\b/i.test(c)) {
+                  modePart = c;
+                } else {
+                  noteParts.push(c);
+                }
+              }
+
+              const pipeLine = [exName, setsPart, modePart, noteParts.join(' · ')].join(' | ').replace(/(\s*\|\s*)+$/, '');
+              lines.push(`- ${pipeLine}`);
+            });
+            return;
+          }
+
+          if (/^h[1-6]$/.test(tag)) {
+            const txt = (node.textContent || '').replace(/\s+/g, ' ').trim();
+            if (txt) {
+              const m = txt.match(/^(?:tag|day|plan)\s*[:\-–]\s*(.+)$/i);
+              currentDay = m ? m[1].trim() : txt;
+              lines.push(`Tag: ${currentDay}`);
+            }
+            return;
+          }
+
+          if (tag === 'p' || tag === 'li') {
+            const txt = (node.textContent || '').replace(/\s+/g, ' ').trim();
+            if (txt) lines.push(txt);
+            return;
+          }
+
+          Array.from(node.children).forEach(walk);
+        };
+
+        walk(doc.body);
+        return lines.join('\n').trim();
+      } catch {
+        return '';
+      }
+    }
+
     async function handleDocxUpload(event) {
       const file = event.target.files?.[0];
       event.target.value = '';
@@ -2666,8 +2792,16 @@
       try {
         if (file.name.toLowerCase().endsWith('.docx') && window.mammoth) {
           const buf = await file.arrayBuffer();
-          const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
-          document.getElementById('planImportText').value = String(res.value || '');
+          let text = '';
+          if (typeof window.mammoth.convertToHtml === 'function') {
+            const htmlRes = await window.mammoth.convertToHtml({ arrayBuffer: buf });
+            text = extractTextFromDocxHtml(htmlRes?.value || '');
+          }
+          if (!text && typeof window.mammoth.extractRawText === 'function') {
+            const rawRes = await window.mammoth.extractRawText({ arrayBuffer: buf });
+            text = String(rawRes?.value || '');
+          }
+          document.getElementById('planImportText').value = text;
         } else {
           document.getElementById('planImportText').value = await file.text();
         }
@@ -3068,6 +3202,82 @@
     setupPwaSupport();
     updateAutosaveIndicator(state.lastSavedAt);
     openTab('workout');
+
+    // Falls Netlify das Badge nachträglich ins DOM einfügt, ausblenden
+    (function hideNetlifyBadge() {
+      const removeBadge = (el) => {
+        if (!el || el === document.body || el === document.documentElement) return;
+        if (el.closest('header, main, nav, [role="dialog"]')) return;
+        try {
+          el.remove();
+        } catch {
+          el.style.setProperty('display', 'none', 'important');
+          el.style.setProperty('opacity', '0', 'important');
+          el.style.setProperty('pointer-events', 'none', 'important');
+        }
+      };
+
+      const cleanShadow = (root) => {
+        if (!root || !root.querySelectorAll) return;
+        root.querySelectorAll('*').forEach((el) => {
+          if (el.shadowRoot) {
+            const hostTxt = (el.shadowRoot.textContent || '').toLowerCase();
+            if (hostTxt.includes('netlify')) {
+              removeBadge(el);
+              return;
+            }
+            cleanShadow(el.shadowRoot);
+          }
+        });
+      };
+
+      const clean = () => {
+        document.querySelectorAll('a, div, span, iframe, netlify-badge, [class*="netlify"], [id*="netlify"]').forEach((el) => {
+          if (el.closest('header, main, nav, [role="dialog"]')) return;
+          const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+          const href = el.getAttribute?.('href') || '';
+          const src = el.getAttribute?.('src') || '';
+          const cls = typeof el.className === 'string' ? el.className : '';
+          const id = el.id || '';
+          const style = window.getComputedStyle(el);
+          const isBottomFixed = style.position === 'fixed' && parseFloat(style.bottom || '999') < 140;
+
+          const isNetlify =
+            txt.includes('Powered by Netlify') ||
+            txt.toLowerCase().includes('netlify') ||
+            href.includes('netlify.com') ||
+            src.includes('netlify') ||
+            /netlify/i.test(cls) ||
+            /netlify/i.test(id) ||
+            (isBottomFixed && el.querySelector('svg') && txt.length < 40);
+
+          if (isNetlify) {
+            let target = el;
+            while (
+              target.parentElement &&
+              target.parentElement !== document.body &&
+              !target.parentElement.closest('header, main, nav, [role="dialog"]') &&
+              window.getComputedStyle(target.parentElement).position === 'fixed'
+            ) {
+              target = target.parentElement;
+            }
+            removeBadge(target);
+          }
+        });
+        cleanShadow(document);
+      };
+
+      clean();
+      setTimeout(clean, 250);
+      setTimeout(clean, 900);
+      setTimeout(clean, 2500);
+      const poll = setInterval(clean, 1000);
+      setTimeout(() => clearInterval(poll), 12000);
+      if (typeof MutationObserver !== 'undefined') {
+        const obs = new MutationObserver(clean);
+        obs.observe(document.documentElement, { childList: true, subtree: true });
+      }
+    })();
   </script>
 </body>
 </html>
